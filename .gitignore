@@ -3,13 +3,7 @@
 # dependencies
 node_modules/
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
+# Native build artifacts
 .kotlin/
 *.orig.*
 *.jks
@@ -17,6 +11,19 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+
+# Android
+android/build/
+android/.gradle/
+android/app/build/
+android/local.properties
+
+# iOS
+ios/build/
+ios/Pods/
+ios/DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
 
 # Metro
 .metro-health-check*
@@ -38,6 +45,5 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# Build outputs
+/dist/

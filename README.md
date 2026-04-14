@@ -1,6 +1,6 @@
 # BuyWise — AI-Powered Product Assistant
 
-> A React Native mobile application built on Retrieval-Augmented Generation (RAG) that lets users search, compare, and discover products through natural language — powered by **Gemma**.
+> A React Native mobile application (bare workflow) built on Retrieval-Augmented Generation (RAG) that lets users search, compare, and discover products through natural language — powered by **Gemma**.
 
 ---
 
@@ -27,6 +27,8 @@
 
 **BuyWise** is a mobile-first, AI-powered product assistant that answers natural language queries about products using a RAG pipeline built on a local JSON dataset. The assistant is intentionally scoped to product-related queries only — it will not answer off-topic questions.
 
+The project is built as a **React Native bare workflow** using the React Native CLI, giving full access to native Android and iOS modules without any managed runtime layer.
+
 The app supports three AI deployment architectures:
 
 | Mode | LLM Runtime | Internet Required |
@@ -44,6 +46,7 @@ The app supports three AI deployment architectures:
 - **Strict query filtering** — non-product queries are blocked with a clear message
 - **Multi-LLM support** — switch between on-device, local (Ollama), or cloud Gemma
 - **Offline AI capability** — fully functional without internet in on-device mode
+- **Bare workflow** — full native access for both Android and iOS
 - **Modular architecture** — services are decoupled and easy to extend
 
 ---
@@ -51,7 +54,8 @@ The app supports three AI deployment architectures:
 ## Tech Stack
 
 ### Frontend
-- [React Native](https://reactnative.dev/) + [Expo](https://expo.dev/)
+- [React Native](https://reactnative.dev/) — bare workflow (React Native CLI)
+- Native modules: `android/` and `ios/` folders included
 
 ### Backend *(Cloud mode only)*
 - Node.js (Express) **or** FastAPI (Python)
@@ -224,9 +228,16 @@ products, compare prices, or get recommendations!
 
 ```
 BuyWise/
-├── App.js                        # Root component
-├── app.json                      # Expo configuration
+├── android/                      # Android native project (Kotlin/Gradle)
+├── ios/                          # iOS native project (Objective-C/Swift/Xcode)
+│
+├── App.js                        # Root component (SafeAreaView + StatusBar)
+├── index.js                      # RN entry point (AppRegistry)
+├── app.json                      # App name config
 ├── package.json
+├── babel.config.js
+├── metro.config.js
+├── tsconfig.json
 │
 ├── app/
 │   ├── data/
@@ -248,7 +259,7 @@ BuyWise/
 ├── backend/                      # Optional backend (cloud/local mode)
 │   └── README.md                 # Backend setup guide
 │
-└── assets/                       # App icons and splash screen
+└── __tests__/                    # Jest test suite
 ```
 
 ---
@@ -258,9 +269,10 @@ BuyWise/
 ### Prerequisites
 
 - Node.js >= 18
-- npm or yarn
-- [Expo CLI](https://docs.expo.dev/get-started/installation/): `npm install -g expo-cli`
-- iOS Simulator (macOS) or Android Emulator, or the [Expo Go](https://expo.dev/go) app
+- [React Native environment setup](https://reactnative.dev/docs/set-up-your-environment) (Android Studio + Xcode)
+- A connected Android/iOS device or emulator
+
+> Follow the official React Native CLI Quickstart guide for your OS at the link above before proceeding.
 
 ### 1. Clone & Install
 
@@ -270,7 +282,16 @@ cd BuyWise
 npm install
 ```
 
-### 2. Add the Product Dataset
+### 2. iOS — Install CocoaPods
+
+```bash
+cd ios
+bundle install        # only once
+bundle exec pod install
+cd ..
+```
+
+### 3. Add the Product Dataset
 
 Download an ecommerce product dataset from [Kaggle](https://www.kaggle.com/datasets?search=ecommerce+products) and convert it to the JSON format described in [RAG Design](#rag-design).
 
@@ -280,28 +301,39 @@ Place the file at:
 app/data/products.json
 ```
 
-### 3. Configure LLM Mode
+### 4. Configure LLM Mode
 
-Create a `.env` file in the project root (or use `app.config.js`):
+Create a `.env` file in the project root:
 
 ```env
 # Options: cloud | local | ondevice
-EXPO_PUBLIC_LLM_MODE=cloud
+LLM_MODE=cloud
 
 # Cloud mode — your backend URL
-EXPO_PUBLIC_CLOUD_API_URL=https://your-backend.example.com/api/chat
+CLOUD_API_URL=https://your-backend.example.com/api/chat
 
-# Local mode — Ollama server URL
-EXPO_PUBLIC_OLLAMA_URL=http://localhost:11434/api/generate
+# Local mode — Ollama server URL (use LAN IP for physical devices)
+OLLAMA_URL=http://localhost:11434/api/generate
 ```
 
-### 4. Run the App
+> **Note:** For React Native bare workflow, use a library like [`react-native-dotenv`](https://github.com/goatandsheep/react-native-dotenv) or [`react-native-config`](https://github.com/luggit/react-native-config) to inject env vars.
 
+### 5. Run the App
+
+**Android:**
 ```bash
-npx expo start
+npx react-native run-android
 ```
 
-Press `i` for iOS simulator, `a` for Android emulator, or scan the QR code with Expo Go.
+**iOS:**
+```bash
+npx react-native run-ios
+```
+
+**Start Metro bundler manually (optional):**
+```bash
+npx react-native start
+```
 
 ---
 
@@ -320,7 +352,7 @@ ollama serve
 ```
 
 > The server runs at `http://localhost:11434` by default.
-> On a physical device, replace `localhost` with your machine's LAN IP.
+> On a physical device, replace `localhost` with your machine's LAN IP address.
 
 ---
 
@@ -330,13 +362,13 @@ ollama serve
 2. Implement `POST /api/chat` — receive `{ prompt }`, call Gemma API, return `{ response }`
 3. Store your Gemma API key as a server-side environment variable (never in the app)
 4. Deploy to Railway, Render, Fly.io, or any cloud provider
-5. Set `EXPO_PUBLIC_CLOUD_API_URL` to your deployed URL
+5. Set `CLOUD_API_URL` to your deployed URL
 
 ---
 
 ## Usage
 
-1. Launch the app
+1. Launch the app on your device or emulator
 2. Type a product-related query in the chat input:
    - *"Find me headphones under $100"*
    - *"What's the best-rated product?"*
@@ -359,11 +391,13 @@ ollama serve
 - **Multi-turn conversation** — maintain context across messages
 - **Voice input** — integrate speech-to-text for hands-free querying
 - **Product images** — display product images in responses
+- **Navigation** — add React Navigation for multi-screen experience
 
 ---
 
 ## Important Notes
 
+- **Bare workflow** — this project includes full `android/` and `ios/` native folders; no Expo managed runtime
 - **Gemma is the primary LLM** used across all three deployment modes
 - **On-device AI is experimental** — performance depends heavily on device hardware; not recommended for production
 - **Ollama is ideal for local development** — fast iteration without API costs
@@ -373,4 +407,4 @@ ollama serve
 
 ---
 
-> Built with React Native · Powered by Gemma · RAG-first architecture
+> Built with React Native (bare workflow) · Powered by Gemma · RAG-first architecture
