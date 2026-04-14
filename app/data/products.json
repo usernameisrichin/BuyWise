@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1",
+    "name": "Wireless Bluetooth Headphones",
+    "category": "Electronics",
+    "price": 79.99,
+    "brand": "SoundMax",
+    "rating": 4.5,
+    "description": "Premium wireless headphones with 30-hour battery life, active noise cancellation, and foldable design.",
+    "tags": ["wireless", "bluetooth", "noise cancellation", "headphones", "audio"]
+  },
+  {
+    "id": "2",
+    "name": "Running Shoes Pro",
+    "category": "Footwear",
+    "price": 129.99,
+    "brand": "FleetFoot",
+    "rating": 4.7,
+    "description": "Lightweight running shoes with responsive cushioning and breathable mesh upper. Ideal for long-distance runs.",
+    "tags": ["running", "shoes", "sports", "fitness", "lightweight"]
+  },
+  {
+    "id": "3",
+    "name": "Stainless Steel Water Bottle",
+    "category": "Kitchen",
+    "price": 24.99,
+    "brand": "HydroLife",
+    "rating": 4.8,
+    "description": "Double-wall insulated bottle keeps drinks cold 24 hours, hot 12 hours. BPA-free and leak-proof.",
+    "tags": ["water bottle", "insulated", "hydration", "eco-friendly", "kitchen"]
+  },
+  {
+    "id": "4",
+    "name": "Smart Watch Series 5",
+    "category": "Electronics",
+    "price": 249.99,
+    "brand": "TechWear",
+    "rating": 4.6,
+    "description": "Fitness-focused smart watch with heart rate monitoring, GPS, sleep tracking, and 7-day battery life.",
+    "tags": ["smartwatch", "fitness", "GPS", "heart rate", "wearable"]
+  },
+  {
+    "id": "5",
+    "name": "Organic Green Tea",
+    "category": "Food & Beverage",
+    "price": 14.99,
+    "brand": "PureLeaf",
+    "rating": 4.4,
+    "description": "Premium organic green tea sourced from Japanese highlands. 100 biodegradable tea bags per box.",
+    "tags": ["tea", "green tea", "organic", "beverage", "healthy"]
+  }
+]
